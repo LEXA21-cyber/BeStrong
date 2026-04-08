@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Buat Kamu yang hebat</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #ff758c 0%, #ff7eb3 50%, #fad0c4 100%);
+    font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* efek glassmorphism modern */
+.glass-card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    border-radius: 64px;
+    padding: 2rem 1.8rem;
+    box-shadow: 0 25px 45px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.3);
+    width: 90%;
+    max-width: 550px;
+    transition: transform 0.3s ease;
+    animation: fadeGlow 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+@keyframes fadeGlow {
+    0% { opacity: 0; transform: scale(0.96); backdrop-filter: blur(0px); }
+    100% { opacity: 1; transform: scale(1); backdrop-filter: blur(16px); }
+}
+
+.container {
+    text-align: center;
+    color: white;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #fff, #ffe0b5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: none;
+}
+
+p {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    font-weight: 500;
+    margin: 1.2rem 0;
+}
+
+.btn {
+    background: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 60px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff4d6d;
+    margin-top: 28px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    backdrop-filter: blur(4px);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: #ffe5e9;
+    color: #c9184a;
+    box-shadow: 0 12px 22px rgba(0,0,0,0.25);
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.hidden {
+    display: none;
+}
+
+/* love rain super smooth */
+.heart-float {
+    position: fixed;
+    bottom: -20px;
+    pointer-events: none;
+    z-index: 999;
+    font-size: 2rem;
+    animation: flyUp 4s ease-out forwards;
+}
+
+@keyframes flyUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    80% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* gambar lucu - PASTI MUNCUL */
+.sticker {
+    width: 140px;
+    border-radius: 40px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    background: rgba(255,255,255,0.2);
+    padding: 8px;
+}
+
+.sticker:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+/* partikel bintang tambahan */
+.particle-star {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    font-size: 1.8rem;
+    opacity: 0.7;
+    animation: twinkleStar 1.8s ease-out forwards;
+}
+
+@keyframes twinkleStar {
+    0% { transform: scale(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: scale(1.2) rotate(200deg); opacity: 0; }
+}
+
+/* background animated gradient */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 40%, rgba(255,200,210,0.3), transparent 70%);
+    z-index: -1;
+    animation: slowMove 14s infinite alternate;
+}
+
+@keyframes slowMove {
+    0% { opacity: 0.4; transform: scale(1);}
+    100% { opacity: 0.9; transform: scale(1.2);}
+}
+
+/* tombol musik kecil */
+.music-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
+    padding: 10px 16px;
+    font-size: 1.3rem;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 1000;
+    font-weight: bold;
+    transition: 0.2s;
+}
+.music-toggle:hover {
+    background: rgba(0,0,0,0.8);
+    transform: scale(1.03);
+}
+
+/* responsive */
+@media (max-width: 550px) {
+    h1 { font-size: 2rem; }
+    p { font-size: 1.1rem; }
+    .glass-card { padding: 1.5rem; border-radius: 48px; }
+    .btn { padding: 10px 24px; font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<audio id="bg-music" loop preload="auto">
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-toggle" id="musicBtn">🔊 Musik ON</button>
+
+<!-- PAGE 1 -->
+<div id="page1" class="glass-card container">
+    <h1>✨ Hai Kamu ✨</h1>
+    <p>🥺 Aku tau hari ini luar biasa berat...<br> Tapi lihat dirimu — masih berdiri tegak!</p>
+    <button class="btn" onclick="nextPage(1,2)">Klik buat semangat 🔥</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="glass-card container hidden">
+    <h1>❤️ Kamu Kuat Banget ❤️</h1>
+    <p>Setiap langkah kecilmu adalah kemenangan.<br> Capek itu wajar, tapi jangan berhenti, ya?<br> 💪 Aku percaya sama kamu!</p>
+    <button class="btn" onclick="nextPage(2,3)">Lanjutin yuk ➡️</button>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="glass-card container hidden">
+    <h1>💫 Jangan Pernah Nyerah 💫</h1>
+    <p>Masalah boleh numpuk, deadline mengejar...<br> Tapi kamu punya sesuatu yang lebih besar:<br> <strong>hati yang nggak gampang mati.</strong></p>
+    <button class="btn" onclick="nextPage(3,4)">Masih ada surprise ✨</button>
+</div>
+
+<!-- PAGE 4 - Stiker PELUKAN sudah diganti dengan URL yang PASTI muncul -->
+<div id="page4" class="glass-card container hidden">
+    <h1>💌 Aku Sayang Kamu 💌</h1>
+    <p>Jarak bukan penghalang buat peduli.<br> Setiap malam aku mikirin kamu,<br> Semoga kamu selalu dikelilingi kebaikan 🤍</p>
+    <img class="sticker" src="stiker.jpg" alt="peluk virtual hangat">
+    <br>
+    <button class="btn" onclick="startLoveRain()">🤗 Peluk Virtual + Hujan Cinta 🤗</button>
+</div>
+
+<!-- PAGE 5 (final) -->
+<div id="page5" class="glass-card container hidden">
+    <h1>🌻 SEMANGAT TERUS! 🌻</h1>
+    <p>Besok adalah lembaran baru.<br> Kamu nggak sendiri — ada aku yang selalu support dari jauh.<br><br> 💖 I believe in you 💖</p>
+    <button class="btn" onclick="restartJourney()">🔄 Ulang lagi buat suntikan semangat</button>
+</div>
+
+<script>
+// --- MUSIC CONTROL SUPERIOR ---
+let music = document.getElementById("bg-music");
+let musicBtn = document.getElementById("musicBtn");
+let musicPlaying = false;
+
+function initMusic() {
+    music.volume = 0.5;
+    music.loop = true;
+}
+
+musicBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if(musicPlaying) {
+        music.pause();
+        musicBtn.innerHTML = "🔇 Musik OFF";
+        musicPlaying = false;
+    } else {
+        music.play().then(() => {
+            musicBtn.innerHTML = "🎵 Musik ON 🎵";
+            musicPlaying = true;
+        }).catch(() => {
+            musicBtn.innerHTML = "🎧 Klik lagi buat musik";
+        });
+    }
+});
+
+function tryPlayMusic() {
+    if(!musicPlaying) {
+        music.play().then(() => {
+            musicPlaying = true;
+            musicBtn.innerHTML = "🎵 Musik ON 🎵";
+        }).catch(() => {});
+    }
+}
+
+// --- PAGE NAVIGATION ---
+function nextPage(currentId, nextId) {
+    let currentDiv = document.getElementById(`page${currentId}`);
+    let nextDiv = document.getElementById(`page${nextId}`);
+    
+    tryPlayMusic();
+    createSparks(12);
+    
+    currentDiv.classList.add("hidden");
+    nextDiv.classList.remove("hidden");
+    nextDiv.style.animation = "fadeGlow 0.6s ease-out";
+}
+
+// --- LOVE RAIN ---
+let rainInterval;
+function startLoveRain() {
+    let page4 = document.getElementById("page4");
+    let page5 = document.getElementById("page5");
+    
+    tryPlayMusic();
+    createSparks(30);
+    
+    page4.classList.add("hidden");
+    page5.classList.remove("hidden");
+    page5.style.animation = "fadeGlow 0.7s ease-out";
+    
+    if(rainInterval) clearInterval(rainInterval);
+    
+    rainInterval = setInterval(() => {
+        for(let i=0; i<3; i++) {
+            let randomEmoji = Math.random() > 0.6 ? "⭐️" : (Math.random() > 0.5 ? "💖" : "✨");
+            if(Math.random() > 0.7) randomEmoji = "🌸";
+            if(Math.random() > 0.85) randomEmoji = "💪";
+            
+            let floatingEl = document.createElement("div");
+            floatingEl.className = "heart-float";
+            floatingEl.innerHTML = randomEmoji;
+            let size = Math.floor(Math.random() * 28 + 24);
+            floatingEl.style.fontSize = size + "px";
+            floatingEl.style.left = Math.random() * 100 + "%";
+            floatingEl.style.animationDuration = Math.random() * 2 + 3.5 + "s";
+            floatingEl.style.opacity = Math.random() * 0.6 + 0.5;
+            document.body.appendChild(floatingEl);
+            
+            setTimeout(() => {
+                floatingEl.remove();
+            }, 4500);
+        }
+    }, 200);
+    
+    for(let i=0;i<35;i++) {
+        setTimeout(() => {
+            let starBurst = document.createElement("div");
+            starBurst.className = "particle-star";
+            starBurst.innerHTML = "❤️";
+            starBurst.style.left = Math.random() * 100 + "%";
+            starBurst.style.top = Math.random() * 80 + "%";
+            starBurst.style.fontSize = (Math.random() * 30 + 18) + "px";
+            document.body.appendChild(starBurst);
+            setTimeout(() => starBurst.remove(), 1600);
+        }, i*40);
+    }
+}
+
+function createSparks(count = 10) {
+    for(let i=0;i<count;i++) {
+        let spark = document.createElement("div");
+        spark.className = "particle-star";
+        spark.innerHTML = ["✨","💫","🌟","⚡️","💥"][Math.floor(Math.random()*5)];
+        spark.style.left = Math.random() * 90 + 5 + "%";
+        spark.style.top = Math.random() * 80 + 10 + "%";
+        spark.style.fontSize = (Math.random() * 24 + 16) + "px";
+        spark.style.position = "fixed";
+        spark.style.pointerEvents = "none";
+        spark.style.zIndex = "1000";
+        spark.style.animation = "twinkleStar 0.9s ease-out forwards";
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 900);
+    }
+}
+
+function restartJourney() {
+    if(rainInterval) {
+        clearInterval(rainInterval);
+        rainInterval = null;
+    }
+    document.querySelectorAll('.heart-float, .particle-star').forEach(el => el.remove());
+    
+    let pages = [1,2,3,4,5];
+    pages.forEach(p => {
+        let div = document.getElementById(`page${p}`);
+        if(div) div.classList.add("hidden");
+    });
+    let page1 = document.getElementById("page1");
+    page1.classList.remove("hidden");
+    page1.style.animation = "fadeGlow 0.5s";
+    
+    if(musicPlaying) {
+        music.play().catch(()=>{});
+    }
+    createSparks(15);
+}
+
+document.body.addEventListener("click", function initOnce() {
+    if(!musicPlaying) {
+        music.play().then(() => {
+            musicPlaying = true;
+            musicBtn.innerHTML = "🎵 Musik ON 🎵";
+        }).catch(()=>{});
+    }
+}, { once: true });
+
+initMusic();
+</script>
+</body>
+</html>
